@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case File: The Missing You Investigation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Playfair+Display:wght@700;900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EFE8D8;
+    --manila:#D9C9A3;
+    --ink:#1F2A44;
+    --stamp-red:#B33A3A;
+    --gold:#C9A24B;
+    --paper-shadow: rgba(31,42,68,0.18);
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(0,0,0,0.05), transparent 40%),
+      var(--manila);
+    font-family:'Courier Prime', monospace;
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+
+  .desk{
+    width:100%;
+    max-width:640px;
+  }
+
+  .folder-tab{
+    background:var(--gold);
+    color:var(--ink);
+    display:inline-block;
+    padding:8px 22px 10px;
+    border-radius:8px 8px 0 0;
+    font-family:'Special Elite', cursive;
+    font-size:0.8rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-left:24px;
+    box-shadow: 0 -2px 0 rgba(0,0,0,0.08) inset;
+  }
+
+  .file{
+    background:var(--paper);
+    border-radius:2px 14px 14px 14px;
+    box-shadow: 0 18px 40px var(--paper-shadow), 0 2px 0 rgba(0,0,0,0.06);
+    padding:36px 32px 30px;
+    position:relative;
+    overflow:hidden;
+    border:1px solid rgba(31,42,68,0.12);
+  }
+
+  .file::before{
+    content:"";
+    position:absolute;
+    top:0; left:0; right:0;
+    height:6px;
+    background:repeating-linear-gradient(90deg, var(--stamp-red) 0 18px, transparent 18px 30px);
+    opacity:0.5;
+  }
+
+  .case-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    border-bottom:2px dashed rgba(31,42,68,0.25);
+    padding-bottom:14px;
+    margin-bottom:22px;
+  }
+
+  .case-title{
+    font-family:'Playfair Display', serif;
+    font-weight:900;
+    font-size:1.5rem;
+    line-height:1.15;
+    margin:0;
+  }
+
+  .case-sub{
+    font-size:0.72rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    opacity:0.65;
+    margin-top:6px;
+  }
+
+  .case-number{
+    font-family:'Special Elite', cursive;
+    font-size:0.85rem;
+    text-align:right;
+    color:var(--stamp-red);
+    white-space:nowrap;
+  }
+
+  .progress-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:20px;
+  }
+
+  .progress-label{
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    white-space:nowrap;
+    opacity:0.7;
+  }
+
+  .progress-track{
+    flex:1;
+    height:8px;
+    background:rgba(31,42,68,0.12);
+    border-radius:4px;
+    overflow:hidden;
+  }
+
+  .progress-fill{
+    height:100%;
+    background:var(--stamp-red);
+    width:0%;
+    transition:width 0.4s ease;
+  }
+
+  .department{
+    font-family:'Special Elite', cursive;
+    font-size:0.75rem;
+    color:var(--stamp-red);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    margin-bottom:6px;
+  }
+
+  .question{
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:1.2rem;
+    line-height:1.35;
+    margin:0 0 20px;
+  }
+
+  .options{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .option{
+    text-align:left;
+    background:#fff8ea;
+    border:1.5px solid rgba(31,42,68,0.25);
+    border-radius:6px;
+    padding:13px 16px;
+    font-family:'Courier Prime', monospace;
+    font-size:0.95rem;
+    color:var(--ink);
+    cursor:pointer;
+    transition:transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    position:relative;
+  }
+
+  .option:hover{
+    background:#fff;
+    transform:translateX(3px);
+    box-shadow:0 3px 0 rgba(31,42,68,0.15);
+  }
+
+  .option:active{
+    transform:translateX(3px) scale(0.99);
+  }
+
+  .checkbox{
+    display:inline-block;
+    width:14px;
+    height:14px;
+    border:1.5px solid var(--ink);
+    margin-right:10px;
+    vertical-align:middle;
+    border-radius:2px;
+  }
+
+  .intro, .result{
+    text-align:center;
+  }
+
+  .intro p, .result p{
+    line-height:1.6;
+    font-size:0.98rem;
+  }
+
+  .seal{
+    width:86px;
+    height:86px;
+    margin:0 auto 18px;
+    border-radius:50%;
+    border:3px solid var(--stamp-red);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Special Elite', cursive;
+    font-size:0.6rem;
+    color:var(--stamp-red);
+    text-align:center;
+    line-height:1.2;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    transform:rotate(-8deg);
+  }
+
+  .btn-primary{
+    margin-top:20px;
+    background:var(--ink);
+    color:var(--paper);
+    border:none;
+    padding:14px 28px;
+    font-family:'Special Elite', cursive;
+    font-size:0.9rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    border-radius:6px;
+    cursor:pointer;
+    transition:transform 0.15s ease, background 0.15s ease;
+  }
+
+  .btn-primary:hover{
+    background:var(--stamp-red);
+    transform:translateY(-2px);
+  }
+
+  .stamp{
+    display:inline-block;
+    border:4px solid var(--stamp-red);
+    color:var(--stamp-red);
+    font-family:'Special Elite', cursive;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    padding:10px 20px;
+    border-radius:8px;
+    transform:rotate(-6deg) scale(0);
+    font-size:1.1rem;
+    margin:14px 0 20px;
+    animation: stampIn 0.5s cubic-bezier(.36,1.6,.6,1) 0.15s forwards;
+  }
+
+  @keyframes stampIn{
+    to{ transform:rotate(-6deg) scale(1); }
+  }
+
+  .verdict-list{
+    text-align:left;
+    background:#fff8ea;
+    border:1.5px dashed var(--stamp-red);
+    border-radius:8px;
+    padding:18px 20px;
+    margin:20px 0;
+    list-style:none;
+  }
+
+  .verdict-list li{
+    padding:8px 0;
+    border-bottom:1px dotted rgba(31,42,68,0.2);
+    font-size:0.95rem;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+
+  .verdict-list li:last-child{
+    border-bottom:none;
+  }
+
+  .verdict-list li::before{
+    content:"☑";
+    color:var(--stamp-red);
+    font-size:1.1rem;
+  }
+
+  .signature-line{
+    margin-top:26px;
+    padding-top:16px;
+    border-top:1px solid rgba(31,42,68,0.2);
+    font-size:0.78rem;
+    opacity:0.75;
+    font-style:italic;
+  }
+
+  .hidden{ display:none; }
+
+  @media (max-width:480px){
+    .file{ padding:26px 20px 24px; }
+    .case-header{ flex-direction:column; gap:8px; }
+    .case-number{ text-align:left; }
+    .question{ font-size:1.05rem; }
+  }
+</style>
+</head>
+<body>
+<div class="desk">
+  <div class="folder-tab">Confidential — Eyes Only</div>
+  <div class="file">
+
+    <div class="case-header">
+      <div>
+        <p class="case-title">Case File: The&nbsp;Missing&nbsp;You Investigation</p>
+        <p class="case-sub">Filed by the Office of your Boyfriend</p>
+      </div>
+      <div class="case-number">CASE NO. LDR-2026<br>STATUS: OPEN</div>
+    </div>
+
+    <!-- INTRO SCREEN -->
+    <div id="intro" class="intro">
+      <div class="seal">Official<br>Inquiry<br>Seal</div>
+      <p>Following the official complaint you received regarding chronic hug shortages, the Department of Long Distance Relationships must now conduct a 10-part evidentiary review.</p>
+      <p>Answer honestly. The verdict is final and non-negotiable.</p>
+      <button class="btn-primary" onclick="startQuiz()">Begin Investigation</button>
+    </div>
+
+    <!-- QUIZ SCREEN -->
+    <div id="quiz" class="hidden">
+      <div class="progress-row">
+        <span class="progress-label" id="progressLabel">Exhibit 1 of 10</span>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <div class="department" id="department"></div>
+      <p class="question" id="questionText"></p>
+      <div class="options" id="options"></div>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div id="result" class="hidden result">
+      <div class="stamp">Complaint Upheld</div>
+      <p>The evidence is overwhelming. The Department of Long Distance Relationships finds you, <strong>the Respondent</strong>, guilty of being loved way too much from way too far away.</p>
+      <p>Per Section 3, Paragraph 2, the following remedies are hereby ordered, effective immediately upon your next reunion:</p>
+      <ul class="verdict-list">
+        <li>One (1) very long hug — no letting go early</li>
+        <li>Kisses — quantity to be determined by the Heart Department, likely infinite</li>
+        <li>One (1) nice photo of you, submitted as evidence of your face, which the court has missed dearly</li>
+      </ul>
+      <p class="signature-line">By closing this file, you formally accept the verdict and agree to comply in full. No appeals will be considered. ❤️</p>
+      <button class="btn-primary" onclick="restart()">Reopen Investigation</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    dept: "Heart Department",
+    q: "The Heart Department reports unusual activity every time your name pops up on screen. How do you plead?",
+    options: ["Guilty, and unbothered about it", "Guilty, but it's mutual", "I refuse to answer without my lawyer (him)"]
+  },
+  {
+    dept: "Brain Department",
+    q: "Witnesses report you appearing in his thoughts at inconvenient times, like during meetings. Your response?",
+    options: ["Rent-free and thriving", "He should be working, not thinking of me", "That's a him problem, not a me problem"]
+  },
+  {
+    dept: "Eyes Department",
+    q: "It has been days since the Eyes Department last saw your actual face. Evidence submitted: a blurry photo doesn't count. Your defense?",
+    options: ["A video call is scheduled immediately", "I'll send a non-blurry one, promise", "The Eyes Department can wait a little longer"]
+  },
+  {
+    dept: "Hands Department",
+    q: "The Hands Department has filed for lost wages due to zero hand-holding this month. How do you respond to the claim?",
+    options: ["Compensation approved, hands incoming", "Objection — video call hand-touching the screen counts", "I'll allow partial damages"]
+  },
+  {
+    dept: "Lips Department",
+    q: "The Lips Department is the most aggressive filer this week, citing 'severe and ongoing kiss shortage.' Ruling?",
+    options: ["Case closed, kisses owed in bulk", "This department has a point, honestly", "Someone alert the court, this is serious"]
+  },
+  {
+    dept: "Calendar Department",
+    q: "How many days until you two are in the same room again, by your best estimate?",
+    options: ["Too many, don't make me count", "Counting down already", "Not soon enough, ever"]
+  },
+  {
+    dept: "Memory Department",
+    q: "Select the memory currently on repeat in his head, according to internal records:",
+    options: ["The last time we hugged", "The way you laugh at your own jokes", "Literally all of it, no notes"]
+  },
+  {
+    dept: "Complaints Office",
+    q: "How many official complaints do you think this relationship has filed against distance itself?",
+    options: ["All of them", "More than the postal service", "One long, ongoing complaint since day one"]
+  },
+  {
+    dept: "Evidence Room",
+    q: "The court requires a sleepy, no-filter photo as Exhibit A. Do you consent to submitting one?",
+    options: ["Yes, for the sake of justice", "Only if he sends one back first", "Reluctantly, but yes"]
+  },
+  {
+    dept: "Final Review",
+    q: "Last question: does the accused (you) love the plaintiff (him) an unreasonable amount?",
+    options: ["Yes, unreasonably so", "Guilty as charged", "Objection — it's not unreasonable, it's correct"]
+  }
+];
+
+let current = 0;
+
+function startQuiz(){
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const item = questions[current];
+  document.getElementById('progressLabel').textContent = `Exhibit ${current+1} of ${questions.length}`;
+  document.getElementById('progressFill').style.width = `${(current/questions.length)*100}%`;
+  document.getElementById('department').textContent = item.dept;
+  document.getElementById('questionText').textContent = item.q;
+
+  const optionsEl = document.getElementById('options');
+  optionsEl.innerHTML = '';
+  item.options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.innerHTML = `<span class="checkbox"></span>${opt}`;
+    btn.onclick = nextQuestion;
+    optionsEl.appendChild(btn);
+  });
+}
+
+function nextQuestion(){
+  current++;
+  if(current < questions.length){
+    renderQuestion();
+  } else {
+    document.getElementById('progressFill').style.width = `100%`;
+    document.getElementById('quiz').classList.add('hidden');
+    document.getElementById('result').classList.remove('hidden');
+  }
+}
+
+function restart(){
+  current = 0;
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('intro').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
